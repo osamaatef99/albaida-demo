@@ -393,7 +393,7 @@
     var entryEl = $('#catEntry'), emptyEl = $('#empty'), listEls = $$('.listonly');
     function setView(v) {
       var isList = v === 'list';
-      if (entryEl) entryEl.hidden = isList;
+      if (entryEl) entryEl.hidden = isList; var srh = document.querySelector('.sr-h2'); if (srh) srh.hidden = isList;
       grid.hidden = !isList;
       listEls.forEach(function (e) { e.hidden = !isList; });
       if (!isList && emptyEl) emptyEl.hidden = true;
