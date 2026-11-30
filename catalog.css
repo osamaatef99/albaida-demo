@@ -1,4 +1,24 @@
 /* product picture cells (generated) */
+.grid.products .p-img{height:150px}
+.grid.products .cimg{background-color:transparent}
+.grid.products h3{font-size:.95rem;line-height:1.45}
+.more-wrap{display:flex;justify-content:center;margin:6px 0 14px}
+.cat-tile .small{font-weight:500}
+.cthumb{width:100px;height:100px;margin:2px auto 10px;border-radius:12px;background-repeat:no-repeat;background-color:#fff;display:grid;place-items:center;color:#0d9488}
+.cat-card{transition:box-shadow .15s,border-color .15s}
+.cat-card .small{font-weight:600}
+#catEntry .cat-card{padding:12px 12px 14px;text-align:center}
+#catEntry .cat-card h3{margin:0 0 2px}
+.cti-b978b5884a44{background-image:url("cat/img/2-sprite-02.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
+.cti-1c28fe46a4e4{background-image:url("cat/img/14-sprite-14.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
+.cti-b47aeabe888e{background-image:url("cat/img/6-sprite-06.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
+.cti-aed9a233cc59{background-image:url("cat/img/9-sprite-09.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
+.cti-9428cb693e98{background-image:url("cat/img/8-sprite-08.jpg");background-size:1200.0px 900.0px;background-position:-0px -0px}
+.cti-452011d6abbb{background-image:url("cat/img/11-sprite-11.jpg");background-size:1200.0px 600.0px;background-position:-0px -0px}
+.cti-a40fc7783263{background-image:url("cat/img/12-sprite-12.jpg");background-size:1200.0px 500.0px;background-position:-0px -0px}
+.cti-d9e62881e283{background-image:url("cat/img/5-sprite-05.jpg");background-size:1200.0px 200.0px;background-position:-0px -0px}
+.cti-e4c2e519ace2{background-image:url("cat/img/13-sprite-13.jpg");background-size:1200.0px 200.0px;background-position:-0px -0px}
+.cti-50bd6a8e8c0c{background-image:url("cat/img/1-sprite-01.jpg");background-size:1200.0px 100.0px;background-position:-0px -0px}
 .ci-50bd6a8e8c0c{background-image:url("cat/img/1-sprite-01.jpg");background-size:1800.0px 150.0px;background-position:-0px -0px}
 .ci-d14994a0163a{background-image:url("cat/img/1-sprite-01.jpg");background-size:1800.0px 150.0px;background-position:-150px -0px}
 .ci-110e5386aa65{background-image:url("cat/img/1-sprite-01.jpg");background-size:1800.0px 150.0px;background-position:-300px -0px}

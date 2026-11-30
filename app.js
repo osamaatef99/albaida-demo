@@ -5,24 +5,25 @@
   var isAr = document.documentElement.lang === 'ar';
   var T = isAr ? {
     noNum: 'وضع تجريبي: رقم واتساب غير مُعدّ. تم نسخ الرسالة.', copied: 'تم نسخ القائمة', hello: 'مرحبًا، أود طلب المنتجات التالية:',
-    qty: 'الكمية', branch: 'الفرع', recv: 'الاستلام', pickup: 'استلام من الفرع', delivery: 'طلب توصيل', results: function (n) { return n + ' منتج'; },
+    qty: 'الكمية', branch: 'الفرع', recv: 'الاستلام', pickup: 'استلام من الفرع', delivery: 'طلب توصيل', results: function (n) { return n + ' منتج'; }, showing: function (k, n) { return 'عرض ' + k + ' من ' + n + ' منتج'; }, more: 'عرض المزيد',
     remove: 'إزالة', added: 'تمت الإضافة إلى القائمة', cleared: 'تم المسح', sar: 'ر.س', inc: 'زيادة', dec: 'إنقاص',
     bmi: ['نقص في الوزن', 'وزن ضمن النطاق المعتاد', 'زيادة في الوزن', 'سمنة'], bmiN: 'مؤشر تقريبي للمعلومات فقط. اسأل الصيدلي أو الطبيب.',
     water: 'تقدير تقريبي', bad: 'أدخل قيمًا صحيحة', due: 'التاريخ التقريبي', dueN: 'تقدير فقط. راجع طبيبك.', ask: 'مرحبًا، أود سؤال الصيدلي عن: ',
     t1: 'اقتراح: ', save: 'حفظ', unsave: 'إزالة الحفظ', dark: 'الوضع الداكن', light: 'الوضع الفاتح',
     pause: 'إيقاف التبديل التلقائي', resume: 'تشغيل التبديل التلقائي',
-    sm: 'نموذجي', est: 'المجموع التقريبي (أسعار نموذجية)'
+    sm: 'سعر القائمة', est: 'المجموع التقريبي'
   } : {
     noNum: 'Demo mode: WhatsApp number not set. Message copied instead.', copied: 'List copied', hello: 'Hello, I would like to request these products:',
-    qty: 'Qty', branch: 'Branch', recv: 'Receiving', pickup: 'Pick up at branch', delivery: 'Delivery request', results: function (n) { return n + (n === 1 ? ' product' : ' products'); },
+    qty: 'Qty', branch: 'Branch', recv: 'Receiving', pickup: 'Pick up at branch', delivery: 'Delivery request', results: function (n) { return n + (n === 1 ? ' product' : ' products'); }, showing: function (k, n) { return 'Showing ' + k + ' of ' + n + ' products'; }, more: 'Show more',
     remove: 'Remove', added: 'Added to your list', cleared: 'Cleared', sar: 'SAR', inc: 'Increase', dec: 'Decrease',
     bmi: ['Below the usual range', 'Within the usual range', 'Above the usual range', 'Well above the usual range'], bmiN: 'Rough guide for information only. Ask the pharmacist or doctor.',
     water: 'Rough estimate', bad: 'Please enter valid values', due: 'Approximate date', dueN: 'Estimate only. Check with your doctor.', ask: 'Hello, I would like to ask the pharmacist about: ',
     t1: 'Suggestion: ', save: 'Save', unsave: 'Remove from saved', dark: 'Dark mode', light: 'Light mode',
     pause: 'Pause auto-rotation', resume: 'Resume auto-rotation',
-    sm: 'sample', est: 'Estimated total (sample prices)'
+    sm: 'list price', est: 'Estimated total'
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  function money(v) { return (Math.round((+v || 0) * 100) / 100).toFixed(2); }
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -115,7 +116,7 @@
   function cleanCart(o) {
     var out = {}; if (!o || typeof o !== 'object') return out;
     Object.keys(o).forEach(function (id) {
-      var v = o[id]; if (!/^P\d{3}$/.test(id) || !v) return;
+      var v = o[id]; if (!/^P\d{3,4}$/.test(id) || !v) return;
       var q = parseInt(v.q, 10); if (!(q >= 1 && q <= 99)) return;
       out[id] = { q: q, ar: String(v.ar || '').slice(0, 80), en: String(v.en || '').slice(0, 80) };
       var p = parseFloat(v.p); if (isFinite(p) && p >= 0 && p < 100000) out[id].p = p;
@@ -145,9 +146,9 @@
       }
       var info = document.createElement('span'); info.className = 'cinfo';
       var nm = document.createElement('strong'); nm.textContent = name; info.appendChild(nm);
-      if (typeof it.p === 'number') { var up = document.createElement('small'); up.className = 'muted'; up.textContent = it.p + ' ' + T.sar + ' (' + T.sm + ')'; info.appendChild(up); }
+      if (typeof it.p === 'number') { var up = document.createElement('small'); up.className = 'muted'; up.textContent = money(it.p) + ' ' + T.sar + ' (' + T.sm + ')'; info.appendChild(up); }
       var side = document.createElement('span'); side.className = 'cside';
-      if (typeof it.p === 'number') { var lt = document.createElement('strong'); lt.className = 'line-total'; lt.textContent = (it.p * it.q) + ' ' + T.sar; side.appendChild(lt); }
+      if (typeof it.p === 'number') { var lt = document.createElement('strong'); lt.className = 'line-total'; lt.textContent = money(it.p * it.q) + ' ' + T.sar; side.appendChild(lt); }
       var qd = document.createElement('span'); qd.className = 'qty';
       function b(txt, lab, fn) { var x = document.createElement('button'); x.type = 'button'; x.textContent = txt; x.setAttribute('aria-label', lab + ' ' + name); x.addEventListener('click', fn); return x; }
       var num = document.createElement('strong'); num.textContent = it.q;
@@ -160,10 +161,10 @@
     });
     ['sendWa', 'copyList', 'printList', 'clearCart'].forEach(function (bid) { var bb = $('#' + bid); if (bb) bb.disabled = ids.length === 0; });
     var ct = $('#cartTotal'); if (ct) ct.hidden = !(ids.length && priced);
-    var cs = $('#cartSum'); if (cs) cs.textContent = sum;
+    var cs = $('#cartSum'); if (cs) cs.textContent = money(sum);
   }
   function addItem(id, ar, en, price, icn) {
-    if (!/^P\d{3}$/.test(id)) return;
+    if (!/^P\d{3,4}$/.test(id)) return;
     if (cart[id]) { if (cart[id].q < 99) cart[id].q++; }
     else {
       var it = { q: 1, ar: ar.slice(0, 80), en: en.slice(0, 80) };
@@ -189,7 +190,7 @@
     function listText() {
       var lines = [T.hello], ids = Object.keys(cart), sum = 0, priced = 0;
       ids.forEach(function (id) { lines.push('- ' + (isAr ? cart[id].ar : cart[id].en) + ' (' + T.qty + ': ' + cart[id].q + ')'); if (typeof cart[id].p === 'number') { sum += cart[id].p * cart[id].q; priced++; } });
-      if (priced) lines.push(T.est + ': ' + sum + ' ' + T.sar);
+      if (priced) lines.push(T.est + ': ' + money(sum) + ' ' + T.sar);
       var br = $('#cartBranch'), rv = $('input[name=recv]:checked');
       lines.push(T.branch + ': ' + br.options[br.selectedIndex].text);
       lines.push(T.recv + ': ' + (rv && rv.value === 'delivery' ? T.delivery : T.pickup));
@@ -215,7 +216,7 @@
   });
 
   // ---- wishlist
-  var saved = lsGet(FKEY, []); if (!Array.isArray(saved)) saved = []; saved = saved.filter(function (x) { return /^P\d{3}$/.test(x); });
+  var saved = lsGet(FKEY, []); if (!Array.isArray(saved)) saved = []; saved = saved.filter(function (x) { return /^P\d{3,4}$/.test(x); });
   function paintFav(c) {
     var on = saved.indexOf(c.dataset.id) > -1, f = $('[data-fav]', c);
     if (f) { f.setAttribute('aria-pressed', on ? 'true' : 'false'); f.classList.toggle('on', on); }
@@ -233,7 +234,7 @@
 
   // ---- recently viewed + modal
   var pm = $('#pmodal'), cur = null;
-  var recent = lsGet(RKEY, []); if (!Array.isArray(recent)) recent = []; recent = recent.filter(function (x) { return /^P\d{3}$/.test(x); }).slice(0, 6);
+  var recent = lsGet(RKEY, []); if (!Array.isArray(recent)) recent = []; recent = recent.filter(function (x) { return /^P\d{3,4}$/.test(x); }).slice(0, 6);
   function renderRecent() {
     var w = $('#recentWrap'), l = $('#recent'); if (!w || !l) return;
     l.textContent = ''; var n = 0;
@@ -341,37 +342,79 @@
   if (grid) {
     var q = $('#q'), sort = $('#sort'), maxp = $('#maxp'), oOff = $('#onlyOffers'), oSav = $('#onlySaved');
     var cat = 'all', need = 'all', list = cards.filter(function (c) { return grid.contains(c); });
-    var NEEDS_OK = ['immunity', 'kids', 'hair', 'skin', 'diabetes', 'sports'], CATS_OK = ['vitamins', 'skin', 'baby', 'personal', 'firstaid', 'devices', 'sports'];
+    var NEEDS_OK = ['immunity', 'kids', 'hair', 'skin', 'diabetes', 'sports'];
+    var CATS_OK = ['cold-allergy', 'analgesics', 'skin', 'gi-care', 'eye', 'kids', 'mens-health', 'intimate', 'topical-pain', 'smoking'];
+    var LIMIT = 48, shownLimit = LIMIT;
     function setPressed(sel, key, val) { $$(sel).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[key] === val ? 'true' : 'false'); }); }
     applyFilters = function () {
-      var term = norm(q.value.trim()), mx = +maxp.value, shown = 0;
-      list.forEach(function (c) {
+      var term = norm(q.value.trim()), mx = +maxp.value;
+      var offOn = !!(oOff && oOff.classList.contains('on')), savOn = !!(oSav && oSav.classList.contains('on'));
+      var match = list.filter(function (c) {
         var d = c.dataset;
-        var ok = (cat === 'all' || d.cat === cat) && (need === 'all' || (' ' + d.needs + ' ').indexOf(' ' + need + ' ') > -1 || d.needs.split(/[ ,]+/).indexOf(need) > -1) &&
-          (!term || norm(d.name).indexOf(term) > -1) && (!mx || +d.price <= mx) && (!oOff.classList.contains('on') || +d.off > 0) && (!oSav.classList.contains('on') || saved.indexOf(d.id) > -1);
-        c.hidden = !ok; if (ok) shown++;
+        return (cat === 'all' || d.cat === cat) && (need === 'all' || (' ' + (d.needs || '') + ' ').indexOf(' ' + need + ' ') > -1) &&
+          (!term || norm(d.name).indexOf(term) > -1) && (!mx || +d.price <= mx) && (!offOn || +d.off > 0) && (!savOn || saved.indexOf(d.id) > -1);
       });
-      var s = sort.value, vis = list.slice();
-      if (s === 'plh') vis.sort(function (a, b) { return a.dataset.price - b.dataset.price; });
-      else if (s === 'phl') vis.sort(function (a, b) { return b.dataset.price - a.dataset.price; });
-      else if (s === 'off') vis.sort(function (a, b) { return b.dataset.off - a.dataset.off; });
-      else if (s === 'az') vis.sort(function (a, b) { return (isAr ? a.dataset.tar : a.dataset.ten).localeCompare(isAr ? b.dataset.tar : b.dataset.ten, isAr ? 'ar' : 'en'); });
-      else vis.sort(function (a, b) { return list.indexOf(a) - list.indexOf(b); });
-      if (s !== 'def' || grid.dataset.sorted) { vis.forEach(function (c) { grid.appendChild(c); }); grid.dataset.sorted = s !== 'def' ? '1' : ''; }
-      $('#resultCount').textContent = T.results(shown); $('#empty').hidden = shown !== 0;
+      var s = sort.value;
+      if (s === 'plh') match.sort(function (a, b) { return a.dataset.price - b.dataset.price; });
+      else if (s === 'phl') match.sort(function (a, b) { return b.dataset.price - a.dataset.price; });
+      else if (s === 'off') match.sort(function (a, b) { return b.dataset.off - a.dataset.off; });
+      else if (s === 'az') match.sort(function (a, b) { return (isAr ? a.dataset.tar : a.dataset.ten).localeCompare(isAr ? b.dataset.tar : b.dataset.ten, isAr ? 'ar' : 'en'); });
+      else match.sort(function (a, b) { return list.indexOf(a) - list.indexOf(b); });
+      var keep = match.slice(0, shownLimit);
+      var seen = {};
+      keep.forEach(function (c) { seen[c.dataset.id] = 1; c.hidden = false; grid.appendChild(c); });
+      list.forEach(function (c) { if (!seen[c.dataset.id]) c.hidden = true; });
+      $('#resultCount').textContent = keep.length < match.length
+        ? T.showing(keep.length, match.length)
+        : T.results(match.length);
+      var more = $('#more');
+      if (more) { more.hidden = match.length <= shownLimit; more.textContent = T.more + ' (' + (match.length - keep.length) + ')'; }
+      $('#empty').hidden = match.length !== 0;
     };
-    // toggles use class "on" mirror of aria-pressed
-    [oOff, oSav].forEach(function (b) { b.addEventListener('click', function () { var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); applyFilters(); }); });
-    $$('.chip[data-cat]').forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; setPressed('.chip[data-cat]', 'cat', cat); applyFilters(); }); });
-    $$('.chip[data-need]').forEach(function (b) { b.addEventListener('click', function () { need = b.dataset.need; setPressed('.chip[data-need]', 'need', need); applyFilters(); }); });
-    q.addEventListener('input', applyFilters); sort.addEventListener('change', applyFilters); maxp.addEventListener('change', applyFilters);
+    [oOff, oSav].forEach(function (b) { if (!b) return; b.addEventListener('click', function () { var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); applyFilters(); }); });
+    $$('.chip[data-cat]').forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; setPressed('.chip[data-cat]', 'cat', cat); shownLimit = LIMIT; applyFilters(); }); });
+    $$('.chip[data-need]').forEach(function (b) { b.addEventListener('click', function () { need = b.dataset.need; setPressed('.chip[data-need]', 'need', need); shownLimit = LIMIT; applyFilters(); }); });
+    var moreBtn = $('#more');
+    if (moreBtn) moreBtn.addEventListener('click', function () { shownLimit += LIMIT * 2; applyFilters(); });
+    q.addEventListener('input', function () { shownLimit = LIMIT; applyFilters(); });
+    sort.addEventListener('change', function () { shownLimit = LIMIT; applyFilters(); });
+    maxp.addEventListener('change', function () { shownLimit = LIMIT; applyFilters(); });
+    // two views: the section cards (entry) and one section's items (list)
+    var entryEl = $('#catEntry'), emptyEl = $('#empty'), listEls = $$('.listonly');
+    function setView(v) {
+      var isList = v === 'list';
+      if (entryEl) entryEl.hidden = isList;
+      grid.hidden = !isList;
+      listEls.forEach(function (e) { e.hidden = !isList; });
+      if (!isList && emptyEl) emptyEl.hidden = true;
+      if (isList && $('#more')) $('#more').hidden = true;
+      grid.dataset.view = v;
+    }
+    function goSection(slug) {
+      cat = slug || 'all'; setPressed('.chip[data-cat]', 'cat', cat); shownLimit = LIMIT;
+      setView('list'); applyFilters();
+      if (history.replaceState) history.replaceState(null, '', cat === 'all' ? location.pathname + location.search : '#cat=' + cat);
+      var box = $('#grid'); if (box && box.scrollIntoView) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    $$('[data-goto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); goSection(a.dataset.goto); }); });
+    var back = $('#backCats');
+    if (back) back.addEventListener('click', function () {
+      cat = 'all'; setPressed('.chip[data-cat]', 'cat', 'all'); setView('entry');
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (entryEl && entryEl.scrollIntoView) entryEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    var startView = 'entry';
     var h = location.hash.replace(/^#/, '');
     h.split('&').forEach(function (kv) {
       var i = kv.indexOf('='); if (i < 0) return; var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
-      if (k === 'cat' && CATS_OK.indexOf(v) > -1) { cat = v; setPressed('.chip[data-cat]', 'cat', v); }
+      if (k === 'cat' && CATS_OK.indexOf(v) > -1) { cat = v; setPressed('.chip[data-cat]', 'cat', v); startView = 'list'; }
       if (k === 'need' && NEEDS_OK.indexOf(v) > -1) { need = v; setPressed('.chip[data-need]', 'need', v); }
-      if (k === 'q') q.value = v.slice(0, 60);
+      if (k === 'q') { q.value = v.slice(0, 60); startView = 'list'; }
     });
+    q.addEventListener('input', function () {
+      if (grid.dataset.view !== 'list' || cat !== 'all') { cat = 'all'; setPressed('.chip[data-cat]', 'cat', 'all'); setView('list'); applyFilters(); }
+    });
+    setView(startView);
     applyFilters();
   }
   var og = $('#offerGrid'); if (og && !grid) { /* offers page: cards already filtered at build time */ }
@@ -382,12 +425,12 @@
     e.preventDefault();
     var who = $('input[name=who]:checked', ff), goal = $('input[name=goal]:checked', ff);
     $('#fErr').hidden = !!(who && goal); if (!(who && goal)) return;
-    var map = { immunity: 'need=immunity', hair: 'need=hair', skin: 'need=skin', sports: 'need=sports', diabetes: 'need=diabetes', kids: 'need=kids' };
+    var map = { skin: 'cat=skin', kids: 'cat=kids' };
     var label = goal.dataset.label, g = goal.value;
-    if (who.value === 'child' && (g === 'immunity' || g === 'skin')) { map[g] = 'need=kids'; }
+    if (who.value === 'child') { map[g] = 'cat=kids'; }
     $('#fTitle').textContent = T.t1 + label;
     $('#fText').textContent = isAr ? 'نقترح أن تتصفح قسم «' + label + '» ثم تسأل الصيدلي لتأكيد الأنسب لك. لم نحفظ أي إجابة.' : 'We suggest browsing the "' + label + '" shelf, then asking the pharmacist to confirm what suits you. No answers are stored.';
-    var a = $('#fLink'); a.href = a.getAttribute('href').split('#')[0] + '#' + map[g];
+    var a = $('#fLink'); a.href = a.getAttribute('href').split('#')[0] + (map[g] ? '#' + map[g] : '');
     var ask = $('#fAsk'); ask.dataset.waText = T.ask + label;
     var r = $('#finderResult'); r.hidden = false; r.scrollIntoView({ block: 'nearest' });
   });
