@@ -32,3 +32,22 @@ body:has(.commerce-header) main .card{border-radius:16px;box-shadow:0 1px 0 rgba
 body:has(.commerce-header) main .section>.wrap>h2,body:has(.commerce-header) main h2.sec{font-size:1.5rem}
 body:has(.commerce-header) main .btn{border-radius:12px}
 @media(max-width:760px){.page-hero{padding:30px 0 28px}.page-hero::before{width:220px;height:220px;inset-block-start:-110px}}
+
+/* Tablet and landscape phone: collapsed menu below 1000px, full nav row above */
+.site-header{position:relative}
+@media(max-width:999px){
+.commerce-header .bar{position:relative}
+.commerce-header .nav{display:none;position:absolute;inset-inline:0;top:100%;width:auto;z-index:60;border:1px solid var(--line);border-radius:0 0 14px 14px;padding:10px 16px 16px;box-shadow:var(--sh);background:var(--card)}
+.commerce-header .nav.open{display:block}
+.commerce-header .nav ul{display:flex;flex-direction:column}
+.commerce-header .nav a.lang{display:block;margin-top:8px}
+.commerce-header .menu-btn{display:grid}
+.commerce-header .header-search{order:3;flex-basis:100%;max-width:none;margin-inline:0}
+.commerce-header .logo{margin-inline-end:auto}
+}
+@media(min-width:1000px){
+.commerce-header .nav{display:flex;position:static;border:0;box-shadow:none;padding:10px 0 0;border-top:1px solid var(--line)}
+.commerce-header .nav ul{flex-direction:row}
+.commerce-header .menu-btn{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){.commerce-header~main .toolbar,.toolbar{position:static!important}}
