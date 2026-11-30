@@ -46,6 +46,12 @@
 .hero.home h1{max-width:20ch}
 .home-chips{padding-top:14px}
 .row-sub{margin:4px 0 0;font-size:.9rem;max-width:62ch;opacity:.85}
+.promo-grid .promo{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;min-height:92px;border:1px solid rgba(13,60,56,.08);box-shadow:0 8px 22px rgba(13,60,56,.07)}
+.promo-grid .promo .ic{flex:0 0 48px;width:48px;height:48px;padding:12px;box-sizing:border-box;border-radius:15px;background:#0f766e;color:#fff;box-shadow:0 6px 14px rgba(15,118,110,.28)}
+.promo-grid .promo strong{font-size:1.03rem;line-height:1.35}
+.promo-grid .promo .small{display:inline-block;margin-top:4px;opacity:.82}
+[data-theme=dark] .promo-grid .promo{border-color:#25424a;box-shadow:none}
+[data-theme=dark] .promo-grid .promo .ic{background:#14b8a6;color:#06231f}
 .cti-b978b5884a44{background-image:url("cat/img/2-sprite-02.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
 .cti-1c28fe46a4e4{background-image:url("cat/img/14-sprite-14.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
 .cti-b47aeabe888e{background-image:url("cat/img/6-sprite-06.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
