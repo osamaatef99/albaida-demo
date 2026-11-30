@@ -168,3 +168,24 @@ input,select,textarea{font:inherit;color:var(--ink);padding:10px 12px;border:1px
 .rail[hidden]{display:none!important}
 @media(min-width:760px){.rail{grid-auto-columns:minmax(240px,1fr)}}
 @media(min-width:1000px){.rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible}}
+
+/* ---- real OTC catalog (catalog.html, catalog-<section>.html) ---- */
+.catsearch{margin:0 0 14px}
+.catsearch label{display:block;font-weight:700;margin-bottom:6px}
+.catsearch input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;min-height:48px}
+.catsearch input:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0 18px}
+.cat-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--sh)}
+.cat-card:hover{border-color:var(--p)}
+.cat-card h3{margin:8px 0 4px;font-size:1rem;line-height:1.4}
+.cat-card p{margin:auto 0 0;padding-top:8px}
+.cat-card .ic{color:var(--p)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+@media(min-width:640px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.cgrid{grid-template-columns:repeat(4,1fr)}}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px 12px;display:flex;flex-direction:column}
+.cimg{width:150px;height:150px;margin:0 auto;background-repeat:no-repeat;border-radius:10px;background-color:#fff}
+
+.cname{margin:8px 0 0;font-size:.82rem;line-height:1.5;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.cprice{margin:auto 0 0;padding-top:8px;font-size:.9rem;color:var(--pd)}
+.cprice strong{font-size:1rem;font-variant-numeric:tabular-nums}
