@@ -370,6 +370,16 @@
       var more = $('#more');
       if (more) { more.hidden = match.length <= shownLimit; more.textContent = T.more + ' (' + (match.length - keep.length) + ')'; }
       $('#empty').hidden = match.length !== 0;
+      var sh = $('#secHead');
+      if (sh) {
+        if (cat === 'all') { sh.hidden = true; }
+        else {
+          var chip = document.querySelector('.chip[data-cat="' + cat + '"]');
+          sh.hidden = false;
+          var hn = $('#secHeadName'); if (hn) hn.textContent = chip ? chip.textContent : '';
+          var hm = $('#secHeadMeta'); if (hm) hm.textContent = T.results(match.length);
+        }
+      }
     };
     [oOff, oSav].forEach(function (b) { if (!b) return; b.addEventListener('click', function () { var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); applyFilters(); }); });
     $$('.chip[data-cat]').forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; setPressed('.chip[data-cat]', 'cat', cat); shownLimit = LIMIT; applyFilters(); }); });
