@@ -108,3 +108,35 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .promo-grid .promo .ic{background:#1b2a52;color:#9acbf4}
 [data-theme=dark] #catEntry .sec-meta,[data-theme=dark] #catEntry .sec-from{color:var(--muted)}
 [data-theme=dark] .mini.danger,[data-theme=dark] button.danger{color:#ff9d9d;border-color:#8a3a3a}
+
+/* filter panel */
+.fpanel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 14px rgba(13,60,56,.06)}
+.fpanel .toolbar{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.fpanel .fsearch{width:100%;min-width:0;flex:none}
+.fpanel input[type=search]{width:100%;min-height:48px;border-radius:14px;font-size:1rem}
+.fpanel .fsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fpanel .fsel .fsel-sort{grid-column:1/-1}
+.fpanel .fsel label{margin:0;min-width:0}
+.fpanel .flab{font-size:.78rem;font-weight:700;color:var(--muted,#5b6b7e);padding-inline:4px}
+.fpanel select{width:100%;min-height:46px;border-radius:12px}
+.fpanel.is-entry .fsel{display:none}
+.fpanel .fsections{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 6px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fpanel .fsections::-webkit-scrollbar{display:none}
+.fpanel .fsections .chip{flex:0 0 auto;scroll-snap-align:center;min-height:44px}
+.fpanel .factions{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:0;border-top:1px solid var(--line);padding-top:12px}
+.fpanel .factions .chip{flex:1 1 auto;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.fpanel .factions .freset{flex:1 1 100%;border-style:solid;border-color:#b3261e;color:#b3261e;background:transparent}
+[data-theme=dark] .fpanel .factions .freset{color:#ff9d96;border-color:#ff9d96}
+.fpanel .freset[hidden]{display:none}
+.sec-head{margin:0 0 12px}
+@media(min-width:800px){
+.fpanel .toolbar{flex-direction:row;align-items:end;gap:12px}
+.fpanel .fsearch{flex:1 1 320px;width:auto}
+.fpanel .fsel{display:flex;gap:10px}
+.fpanel .fsel .fsel-sort{min-width:200px}
+.fpanel .fsel label{min-width:150px}
+.fpanel .fsections{flex-wrap:wrap;overflow:visible}
+.fpanel .factions .chip{flex:0 0 auto}
+.fpanel .factions .freset{flex:0 0 auto;margin-inline-start:auto}
+}
+.commerce-header~main .fpanel .toolbar,.fpanel .toolbar{position:static;top:auto;padding:0;background:transparent;z-index:auto}
