@@ -57,3 +57,4 @@
 .abc-typing i{animation:none}}
 @media print{.abc-fab,.abc-panel{display:none!important}}
 [dir=rtl] .abc-send svg{transform:scaleX(-1)}
+@media(max-width:700px){.abc-fab{padding:5px;min-height:0;width:54px;height:54px;justify-content:center;gap:0;opacity:.96}.abc-fab>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
