@@ -229,3 +229,5 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 }
 @media(max-width:700px){.hs-s2 .hs-van::after,[dir=rtl] .hs-s2 .hs-van::after{background:linear-gradient(to bottom,rgba(13,24,54,.28) 0%,rgba(13,24,54,.66) 48%,rgba(13,24,54,.95) 100%)}.hs-s2 .banner-copy{text-shadow:0 1px 8px rgba(13,24,54,.55)}}
 @media(max-width:700px){.hs-s2 .hs-van img{object-position:88% 45%}}
+@media(max-width:700px){.hs-s2 .banner-copy{padding-bottom:32px}}
+@media(max-width:700px){.hs-s2 .banner-copy{padding-bottom:50px}[dir=ltr] .hs-s2 .banner-copy{padding-bottom:44px}[dir=ltr] .hs-s2 .banner-copy h2{font-size:1.06rem}[dir=ltr] .hs-s2 .hs-p{font-size:.84rem;margin:2px 0 5px}}
