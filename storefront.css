@@ -84,3 +84,5 @@ main>section.section:nth-of-type(even){background:#f1f7fd}
 .site-footer{background:#0f2a5c!important;color:#d6e4f7!important;border:0;padding-top:48px}.site-footer a,.site-footer h2,.site-footer strong,.site-footer p,.site-footer li,.site-footer .small{color:#e4eefb!important}.site-footer a:hover{color:#7fe0a8!important}
 @media(max-width:900px){.steps{grid-template-columns:1fr}.section{padding-block:40px}.row-head h2{font-size:1.45rem}}
 .bc-ill{position:absolute;z-index:2;bottom:8px;inset-inline-end:10px;background:rgba(10,24,56,.7);color:#fff;border-radius:6px;padding:2px 8px;font-size:.68rem}.shop-hero .banner img{object-position:center 45%}.bc-top img:not(.bc-logo){object-position:center 55%}
+
+.bp-img{position:relative;height:180px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#12306b}.bp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
