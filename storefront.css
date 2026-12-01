@@ -182,3 +182,37 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .hs-slide.hs-s1 .banner-copy h1{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;padding:0!important;margin:0!important}
 .shop-hero .hs-s1 img{height:66%}.hs-s1::after{background:linear-gradient(to bottom,rgba(10,24,56,0) 0%,rgba(10,24,56,0) 42%,#0d1836 66%,#0d1836 100%)}
 @media(min-width:700px){.shop-hero .hs-s1 img{height:68%}.hs-s1::after{background:linear-gradient(to bottom,rgba(10,24,56,0) 0%,rgba(10,24,56,0) 46%,#0d1836 68%,#0d1836 100%)}}
+.hs-van{position:absolute;inset-block:0;inset-inline-end:0;width:54%;z-index:0;overflow:hidden}
+.hs-van img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hs-van::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(13,24,54,0) 55%,#0d1836 100%)}
+[dir=rtl] .hs-van::after{background:linear-gradient(to right,rgba(13,24,54,0) 55%,#0d1836 100%)}
+.hs-lab{position:absolute;z-index:3;inset-block-start:10px;inset-inline-end:12px;font-size:.72rem;font-weight:700;color:#fff;background:rgba(13,24,54,.72);border-radius:999px;padding:3px 10px}
+.hs-s2 .banner-copy{position:relative;z-index:2;max-width:100%}
+.hs-s2 .banner-copy>*{max-width:46%}
+@media(max-width:700px){
+.hs-van{inset-inline:0;width:auto;height:106px;bottom:auto}
+.hs-van img{object-position:50% 45%}
+.hs-van::after,[dir=rtl] .hs-van::after{background:linear-gradient(to bottom,rgba(13,24,54,0) 55%,#12253f 100%)}
+.hs-s2 .banner-copy>*{max-width:100%}
+.hs-s2 .hs-eye{display:none}
+.hs-s2 .banner-copy h2{font-size:1.2rem;line-height:1.35}
+.hs-s2 .hs-p{font-size:.86rem;margin:2px 0 6px;line-height:1.5}
+.hs-s2 .banner-copy{padding-bottom:50px}
+.hs-s2 .btn.go{min-height:40px;padding-block:6px}
+}
+.hs-van{width:60%}
+.hs-van img{object-position:50% 50%}
+.hs-lab{inset-inline-end:auto;inset-inline-start:12px}
+.hs-s2 .banner-copy>*{max-width:40%!important}
+.hs-s2 .banner-copy h2{font-size:clamp(1.35rem,2.5vw,2rem)}
+@media(max-width:700px){
+.hs-van{width:auto}
+.hs-van img{object-position:50% 12%}
+.hs-s2 .banner-copy>*{max-width:100%!important}
+.hs-s2 .banner-copy h2{font-size:1.2rem}
+}
+.hs-lab{inset-inline:auto;left:12px;right:auto;inset-block-start:auto;top:10px}
+.hs-van::after{background:linear-gradient(to left,rgba(13,24,54,0) 74%,#0d1836 100%)}
+[dir=rtl] .hs-van::after{background:linear-gradient(to right,rgba(13,24,54,0) 74%,#0d1836 100%)}
+@media(max-width:700px){.hs-van::after,[dir=rtl] .hs-van::after{background:linear-gradient(to bottom,rgba(13,24,54,0) 55%,#12253f 100%)}}
+@media(min-width:701px){.hs-van{width:64%}.hs-van::after{background:linear-gradient(to left,rgba(13,24,54,0) 88%,#0d1836 100%)}[dir=rtl] .hs-van::after{background:linear-gradient(to right,rgba(13,24,54,0) 88%,#0d1836 100%)}.hs-s2 .banner-copy>*{max-width:34%!important}}
