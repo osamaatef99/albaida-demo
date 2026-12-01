@@ -87,7 +87,7 @@ main>section.section:nth-of-type(even){background:#f1f7fd}
 
 .bp-img{position:relative;height:180px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#12306b}.bp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 /* page title band with storefront image */
-.page-hero,[data-theme=dark] .page-hero{background:linear-gradient(90deg,rgba(10,24,56,.86) 0%,rgba(10,24,56,.72) 55%,rgba(10,24,56,.5) 100%),url(hero-shop.svg) center 55%/cover no-repeat #12306b!important;color:#fff;padding:54px 0 50px}
+.page-hero,[data-theme=dark] .page-hero{background:linear-gradient(90deg,rgba(10,24,56,.86) 0%,rgba(10,24,56,.72) 55%,rgba(10,24,56,.5) 100%),url(hero-shop.svg) center 33%/cover no-repeat #12306b!important;color:#fff;padding:54px 0 50px;min-height:300px;display:flex;align-items:center}.page-hero>.wrap{width:100%}
 .page-hero::before{display:none}
 .page-hero::after{display:none}
 .page-hero h1,[data-theme=dark] .page-hero h1{color:#fff}
@@ -95,4 +95,4 @@ main>section.section:nth-of-type(even){background:#f1f7fd}
 .page-hero p,[data-theme=dark] .page-hero p{color:#e8f0fa;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .page-hero .wrap::after{content:"صورة توضيحية";position:absolute;inset-block-end:-34px;inset-inline-end:16px;background:rgba(10,24,56,.7);color:#fff;border-radius:6px;padding:2px 8px;font-size:.68rem}
 html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
-@media(max-width:760px){.page-hero{padding:34px 0 40px}.page-hero .wrap::after{inset-block-end:-30px}}
+@media(max-width:760px){.page-hero{padding:34px 0 40px;min-height:230px;background-position:center 30%!important}.page-hero .wrap::after{inset-block-end:-30px}}
