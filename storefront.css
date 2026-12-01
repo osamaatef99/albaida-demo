@@ -96,3 +96,15 @@ main>section.section:nth-of-type(even){background:#f1f7fd}
 .page-hero .wrap::after{content:"صورة توضيحية";position:absolute;inset-block-end:-34px;inset-inline-end:16px;background:rgba(10,24,56,.7);color:#fff;border-radius:6px;padding:2px 8px;font-size:.68rem}
 html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 @media(max-width:760px){.page-hero{padding:34px 0 40px;min-height:230px;background-position:center 30%!important}.page-hero .wrap::after{inset-block-end:-30px}}
+/* dark mode + contrast fixes */
+.btn.go,.bc-wa,.step-n{background:#17803f}.btn.go:hover{background:#126b38}
+[data-theme=dark] main>section.section:nth-of-type(even){background:var(--alt)}
+[data-theme=dark] .row-head h2,[data-theme=dark] .bc-body h3,[data-theme=dark] .step h3,[data-theme=dark] .cat-strip .ct-name{color:#e8eefa}
+[data-theme=dark] .bc-map{color:#cfe3f9;border-color:#5f78a6}
+[data-theme=dark] .step{background:var(--card);box-shadow:none}
+[data-theme=dark] .cat-strip .ct-img{background:#1b2a52;border-color:#31497a}
+.banner-copy .btn.go{background:#17803f}.banner-copy .btn.go:hover{background:#126b38}
+[data-theme=dark] .promo,[data-theme=dark] .promo-grid .promo,[data-theme=dark] .promo:hover{color:var(--ink)}
+[data-theme=dark] .promo-grid .promo .ic{background:#1b2a52;color:#9acbf4}
+[data-theme=dark] #catEntry .sec-meta,[data-theme=dark] #catEntry .sec-from{color:var(--muted)}
+[data-theme=dark] .mini.danger,[data-theme=dark] button.danger{color:#ff9d9d;border-color:#8a3a3a}
